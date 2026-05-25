@@ -1,0 +1,7 @@
+{
+  "use_residual_model": false,
+  "prediction_method": "physics baseline only after sensor-label consistency filtering",
+  "validation_route": [
+    "JL771-SYD-NRT"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "rows": 91685,
+  "source_files": [
+    "JL771-SYD-NRT-B747-variant1-climb-rate-JSB.csv",
+    "JL771-SYD-NRT-B747-variant2-heading-JSB.csv",
+    "JL771-SYD-NRT-B747-variant3-cruise-speed-JSB.csv"
+  ],
+  "drift_rate_nm_per_hour": 0.6,
+  "horizontal_rmse_m": 63560.66435592027,
+  "horizontal_mean_error_m": 45176.732145423885,
+  "horizontal_final_error_m": 127222.94739738101,
+  "horizontal_max_error_m": 150992.72907710672,
+  "horizontal_error_10_min_m": 7226.69484301163,
+  "horizontal_error_30_min_m": 7288.322393394766,
+  "altitude_rmse_m": 395.6694349968072,
+  "altitude_final_error_m": 310.001999999982,
+  "note": "IRS baseline is a dead-reckoning benchmark for dashboard comparison; it is expected to drift over time."
+}

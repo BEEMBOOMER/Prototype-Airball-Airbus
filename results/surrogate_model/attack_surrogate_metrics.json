@@ -1,0 +1,515 @@
+{
+  "note": "Surrogate uses clean onboard sensors only. Main metrics compare prediction against true clean position recovered by subtracting spoof offsets from GPS columns.",
+  "interpretation": "Metrics against spoofed GPS are intentionally labelled as the wrong surrogate metric. Low spoofed-GPS R2 means the spoofing attack diverges from the aircraft physics, which is what Dhairya's EKF detector should catch.",
+  "files_evaluated": [
+    "JAL771-SYD-NRT-B747-attack1-gradual-drift.csv",
+    "JAL771-SYD-NRT-B747-attack2-step-jump.csv",
+    "JAL771-SYD-NRT-B747-attack3-multi-axis.csv",
+    "QFA1-SYD-LHR-B747-attack1-gradual-drift.csv",
+    "QFA1-SYD-LHR-B747-attack2-step-jump.csv",
+    "QFA1-SYD-LHR-B747-attack3-multi-axis.csv",
+    "QFA11-SYD-LAX-B747-attack1-gradual-drift.csv",
+    "QFA11-SYD-LAX-B747-attack2-step-jump.csv",
+    "QFA11-SYD-LAX-B747-attack3-multi-axis.csv",
+    "QFA7-SYD-JFK-B747-attack1-gradual-drift.csv",
+    "QFA7-SYD-JFK-B747-attack2-step-jump.csv",
+    "QFA7-SYD-JFK-B747-attack3-multi-axis.csv",
+    "UAE415-SYD-DXB-B747-attack1-gradual-drift.csv",
+    "UAE415-SYD-DXB-B747-attack2-step-jump.csv",
+    "UAE415-SYD-DXB-B747-attack3-multi-axis.csv"
+  ],
+  "total_rows_before_last_row_drop": 802815,
+  "total_eval_rows_after_last_row_drop": 802800,
+  "basic_valid_filter": {
+    "max_timestep_seconds": 2.0,
+    "max_horizontal_speed_ms": 350.0,
+    "max_abs_altitude_delta_m": 25.0
+  },
+  "cleaned_valid_filter": {
+    "max_physics_label_horizontal_error_m": 25.0
+  },
+  "true_clean_position_basic_valid": {
+    "rows": 771861,
+    "rmse_m_per_timestep": 16.143193206044984,
+    "r2": 0.9580329762457733,
+    "horizontal_rmse_m_per_timestep": 19.770160603806886,
+    "horizontal_r2": 0.965530038813804,
+    "per_target_rmse": {
+      "delta_north_m": 16.825402064008042,
+      "delta_east_m": 22.329898028990407,
+      "delta_alt_m": 0.29926587251986947
+    },
+    "per_target_r2": {
+      "delta_north_m": 0.945113663705653,
+      "delta_east_m": 0.985946413921955,
+      "delta_alt_m": 0.9430388511097119
+    }
+  },
+  "true_clean_position_cleaned_valid": {
+    "rows": 584622,
+    "rmse_m_per_timestep": 7.016820722470859,
+    "r2": 0.9042601360794725,
+    "horizontal_rmse_m_per_timestep": 8.591915215355876,
+    "horizontal_r2": 0.9926749454546381,
+    "per_target_rmse": {
+      "delta_north_m": 7.780722624762181,
+      "delta_east_m": 9.332865024859277,
+      "delta_alt_m": 0.2555484653873328
+    },
+    "per_target_r2": {
+      "delta_north_m": 0.9878723972007939,
+      "delta_east_m": 0.9974774937084823,
+      "delta_alt_m": 0.7274305173291418
+    }
+  },
+  "spoofed_gps_position_basic_valid_wrong_metric": {
+    "rows": 771861,
+    "rmse_m_per_timestep": 59.223687942127626,
+    "r2": 0.48494548520766356,
+    "horizontal_rmse_m_per_timestep": 72.46572825535756,
+    "horizontal_r2": 0.6925988905902536,
+    "per_target_rmse": {
+      "delta_north_m": 64.73932241016324,
+      "delta_east_m": 79.44421739202666,
+      "delta_alt_m": 4.4465826474816454
+    },
+    "per_target_r2": {
+      "delta_north_m": 0.5380301996279457,
+      "delta_east_m": 0.8471675815525613,
+      "delta_alt_m": 0.06963867444248362
+    }
+  },
+  "by_attack_cleaned_valid": {
+    "gradual_drift": {
+      "rows": 210007,
+      "rmse_m_per_timestep": 6.9673310768377155,
+      "r2": 0.8609753009631822,
+      "horizontal_rmse_m_per_timestep": 8.530585604939379,
+      "horizontal_r2": 0.992482685742401,
+      "per_target_rmse": {
+        "delta_north_m": 7.746649718129612,
+        "delta_east_m": 9.248307935563146,
+        "delta_alt_m": 0.29887367968412554
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9874391671543674,
+        "delta_east_m": 0.9975262043304344,
+        "delta_alt_m": 0.5979605314047447
+      }
+    },
+    "multi_axis": {
+      "rows": 164571,
+      "rmse_m_per_timestep": 7.141438360325196,
+      "r2": 0.9929125901948228,
+      "horizontal_rmse_m_per_timestep": 8.74637960405364,
+      "horizontal_r2": 0.9930952482052368,
+      "per_target_rmse": {
+        "delta_north_m": 7.8603823506812445,
+        "delta_east_m": 9.550534103258824,
+        "delta_alt_m": 0.04596962651214843
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9888427785767935,
+        "delta_east_m": 0.99734771783368,
+        "delta_alt_m": 0.9925472741739948
+      }
+    },
+    "step_jump": {
+      "rows": 210044,
+      "rmse_m_per_timestep": 6.9674476016710685,
+      "r2": 0.8589855004123538,
+      "horizontal_rmse_m_per_timestep": 8.530685148667846,
+      "horizontal_r2": 0.9924763560317142,
+      "per_target_rmse": {
+        "delta_north_m": 7.751928183108331,
+        "delta_east_m": 9.244067700711364,
+        "delta_alt_m": 0.30133044103026374
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9874243391553904,
+        "delta_east_m": 0.9975283729080381,
+        "delta_alt_m": 0.5920037891736327
+      }
+    }
+  },
+  "by_route_cleaned_valid": {
+    "JAL771-SYD-NRT": {
+      "rows": 82417,
+      "rmse_m_per_timestep": 4.1503958083707575,
+      "r2": 0.8171168785646241,
+      "horizontal_rmse_m_per_timestep": 5.077687619316295,
+      "horizontal_r2": 0.7929514533375843,
+      "per_target_rmse": {
+        "delta_north_m": 6.2474888169755705,
+        "delta_east_m": 3.5404387581881944,
+        "delta_alt_m": 0.33396553670802076
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.5920026708060282,
+        "delta_east_m": 0.9939002358691403,
+        "delta_alt_m": 0.8654477290187038
+      }
+    },
+    "QFA1-SYD-LHR": {
+      "rows": 182654,
+      "rmse_m_per_timestep": 3.118703399884007,
+      "r2": 0.8282981653924896,
+      "horizontal_rmse_m_per_timestep": 3.8163244344426577,
+      "horizontal_r2": 0.9681238072097497,
+      "per_target_rmse": {
+        "delta_north_m": 3.074826859519275,
+        "delta_east_m": 4.435550040505345,
+        "delta_alt_m": 0.22420595776217173
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9893566591483834,
+        "delta_east_m": 0.9468909552711159,
+        "delta_alt_m": 0.5486468817579692
+      }
+    },
+    "QFA11-SYD-LAX": {
+      "rows": 55117,
+      "rmse_m_per_timestep": 13.531688170718212,
+      "r2": -163.03641346998148,
+      "horizontal_rmse_m_per_timestep": 16.572141005275252,
+      "horizontal_r2": 0.9433523079700863,
+      "per_target_rmse": {
+        "delta_north_m": 17.197815352165804,
+        "delta_east_m": 15.921898822384884,
+        "delta_alt_m": 0.21917858292841783
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9546400098545476,
+        "delta_east_m": 0.9320646060856251,
+        "delta_alt_m": -490.9959450258846
+      }
+    },
+    "QFA7-SYD-JFK": {
+      "rows": 156943,
+      "rmse_m_per_timestep": 2.925221529024267,
+      "r2": 0.9392086584830803,
+      "horizontal_rmse_m_per_timestep": 3.5786056313861976,
+      "horizontal_r2": 0.9974480604323891,
+      "per_target_rmse": {
+        "delta_north_m": 3.5157378075669583,
+        "delta_east_m": 3.640387918673268,
+        "delta_alt_m": 0.24067914663136183
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9985696845635031,
+        "delta_east_m": 0.996326436301275,
+        "delta_alt_m": 0.822729854584463
+      }
+    },
+    "UAE415-SYD-DXB": {
+      "rows": 107491,
+      "rmse_m_per_timestep": 11.47454998835457,
+      "r2": -163.5360751957907,
+      "horizontal_rmse_m_per_timestep": 14.052061315223396,
+      "horizontal_r2": 0.7414954326188434,
+      "per_target_rmse": {
+        "delta_north_m": 10.656819121925054,
+        "delta_east_m": 16.77358222372813,
+        "delta_alt_m": 0.27393045129705307
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9201139054170356,
+        "delta_east_m": 0.5628769598206513,
+        "delta_alt_m": -492.0912164526098
+      }
+    }
+  },
+  "by_file_cleaned_valid": {
+    "JAL771-SYD-NRT-B747-attack1-gradual-drift.csv": {
+      "rows": 29638,
+      "rmse_m_per_timestep": 4.099570165380529,
+      "r2": 0.784632580834316,
+      "horizontal_rmse_m_per_timestep": 5.013303108247054,
+      "horizontal_r2": 0.7765421433199342,
+      "per_target_rmse": {
+        "delta_north_m": 6.317327010020193,
+        "delta_east_m": 3.218352926387729,
+        "delta_alt_m": 0.39116558171095656
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.558338265592037,
+        "delta_east_m": 0.9947460210478315,
+        "delta_alt_m": 0.8008134558630794
+      }
+    },
+    "JAL771-SYD-NRT-B747-attack2-step-jump.csv": {
+      "rows": 29638,
+      "rmse_m_per_timestep": 4.092357353302742,
+      "r2": 0.7848814189419736,
+      "horizontal_rmse_m_per_timestep": 5.004433728609775,
+      "horizontal_r2": 0.7771438191737567,
+      "per_target_rmse": {
+        "delta_north_m": 6.303830382982863,
+        "delta_east_m": 3.2172094104481923,
+        "delta_alt_m": 0.3917297962866815
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.5595379184190277,
+        "delta_east_m": 0.9947497199284859,
+        "delta_alt_m": 0.8003566184784072
+      }
+    },
+    "JAL771-SYD-NRT-B747-attack3-multi-axis.csv": {
+      "rows": 23141,
+      "rmse_m_per_timestep": 4.28666879028566,
+      "r2": 0.8828762357855185,
+      "horizontal_rmse_m_per_timestep": 5.2498507597346595,
+      "horizontal_r2": 0.8267139044138097,
+      "per_target_rmse": {
+        "delta_north_m": 6.082889572882291,
+        "delta_east_m": 4.256796969916825,
+        "delta_alt_m": 0.06871647440169035
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.6615855684989915,
+        "delta_east_m": 0.9918422403286279,
+        "delta_alt_m": 0.9952008985289363
+      }
+    },
+    "QFA1-SYD-LHR-B747-attack1-gradual-drift.csv": {
+      "rows": 66127,
+      "rmse_m_per_timestep": 3.0416088988233816,
+      "r2": 0.756641979104316,
+      "horizontal_rmse_m_per_timestep": 3.7205936127493917,
+      "horizontal_r2": 0.9694308859404821,
+      "per_target_rmse": {
+        "delta_north_m": 3.1145827500944563,
+        "delta_east_m": 4.2408734896571945,
+        "delta_alt_m": 0.261764049750187
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9886208384692419,
+        "delta_east_m": 0.9502409334117224,
+        "delta_alt_m": 0.33106416543198347
+      }
+    },
+    "QFA1-SYD-LHR-B747-attack2-step-jump.csv": {
+      "rows": 66124,
+      "rmse_m_per_timestep": 3.0355170084877634,
+      "r2": 0.7561743054919422,
+      "horizontal_rmse_m_per_timestep": 3.7130903827542516,
+      "horizontal_r2": 0.9695791898523253,
+      "per_target_rmse": {
+        "delta_north_m": 3.1146227768851364,
+        "delta_east_m": 4.227671384901214,
+        "delta_alt_m": 0.2626978215579134
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.988621137570123,
+        "delta_east_m": 0.9505372421345275,
+        "delta_alt_m": 0.32936453677117616
+      }
+    },
+    "QFA1-SYD-LHR-B747-attack3-multi-axis.csv": {
+      "rows": 50403,
+      "rmse_m_per_timestep": 3.3197928528570375,
+      "r2": 0.9712800361412522,
+      "horizontal_rmse_m_per_timestep": 4.06579261067326,
+      "horizontal_r2": 0.9633849212992722,
+      "per_target_rmse": {
+        "delta_north_m": 2.9679266936747677,
+        "delta_east_m": 4.924708138253811,
+        "delta_alt_m": 0.04164914922841562
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.990778751999709,
+        "delta_east_m": 0.9359910905988355,
+        "delta_alt_m": 0.9870702658252123
+      }
+    },
+    "QFA11-SYD-LAX-B747-attack1-gradual-drift.csv": {
+      "rows": 19344,
+      "rmse_m_per_timestep": 13.471304303966841,
+      "r2": 0.6279821393508228,
+      "horizontal_rmse_m_per_timestep": 16.497975222915514,
+      "horizontal_r2": 0.9419732090262343,
+      "per_target_rmse": {
+        "delta_north_m": 17.158434802775325,
+        "delta_east_m": 15.809949020498992,
+        "delta_alt_m": 0.2484875014123391
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9530443687772467,
+        "delta_east_m": 0.9309020492752219,
+        "delta_alt_m": 0.0
+      }
+    },
+    "QFA11-SYD-LAX-B747-attack2-step-jump.csv": {
+      "rows": 19389,
+      "rmse_m_per_timestep": 13.476957091669389,
+      "r2": -91.55764251197472,
+      "horizontal_rmse_m_per_timestep": 16.50471928193563,
+      "horizontal_r2": 0.9418822419713484,
+      "per_target_rmse": {
+        "delta_north_m": 17.175829702506192,
+        "delta_east_m": 15.805138125986167,
+        "delta_alt_m": 0.2712935699533826
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9528820832794258,
+        "delta_east_m": 0.930882400663271,
+        "delta_alt_m": -276.55669201986683
+      }
+    },
+    "QFA11-SYD-LAX-B747-attack3-multi-axis.csv": {
+      "rows": 16384,
+      "rmse_m_per_timestep": 13.666786122572528,
+      "r2": -35.560837321506874,
+      "horizontal_rmse_m_per_timestep": 16.738302209608626,
+      "horizontal_r2": 0.9462460178799141,
+      "per_target_rmse": {
+        "delta_north_m": 17.270106799567355,
+        "delta_east_m": 16.18903742820787,
+        "delta_alt_m": 0.04008790397571392
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9580075924318087,
+        "delta_east_m": 0.9344844433280195,
+        "delta_alt_m": -108.57500400028044
+      }
+    },
+    "QFA7-SYD-JFK-B747-attack1-gradual-drift.csv": {
+      "rows": 56136,
+      "rmse_m_per_timestep": 2.9504158195362375,
+      "r2": 0.9103943028669986,
+      "horizontal_rmse_m_per_timestep": 3.6079601795211276,
+      "horizontal_r2": 0.9971799810859534,
+      "per_target_rmse": {
+        "delta_north_m": 3.448200658290236,
+        "delta_east_m": 3.7609394483542324,
+        "delta_alt_m": 0.28303217217979454
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9985346083914972,
+        "delta_east_m": 0.9958253537804096,
+        "delta_alt_m": 0.7368229464290891
+      }
+    },
+    "QFA7-SYD-JFK-B747-attack2-step-jump.csv": {
+      "rows": 56141,
+      "rmse_m_per_timestep": 2.9426355765058747,
+      "r2": 0.9100905416995712,
+      "horizontal_rmse_m_per_timestep": 3.5983903086166467,
+      "horizontal_r2": 0.9971967468294769,
+      "per_target_rmse": {
+        "delta_north_m": 3.4426815025446698,
+        "delta_east_m": 3.747635214148942,
+        "delta_alt_m": 0.2837019246705467
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9985391648148514,
+        "delta_east_m": 0.9958543288441024,
+        "delta_alt_m": 0.7358781314397598
+      }
+    },
+    "QFA7-SYD-JFK-B747-attack3-multi-axis.csv": {
+      "rows": 44666,
+      "rmse_m_per_timestep": 2.870964959704166,
+      "r2": 0.9971743441974817,
+      "horizontal_rmse_m_per_timestep": 3.5160791974317718,
+      "horizontal_r2": 0.9979747421587477,
+      "per_target_rmse": {
+        "delta_north_m": 3.6865255253902793,
+        "delta_east_m": 3.336938026974854,
+        "delta_alt_m": 0.041152816702225835
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.998633113679204,
+        "delta_east_m": 0.9973163706382913,
+        "delta_alt_m": 0.9955735482749497
+      }
+    },
+    "UAE415-SYD-DXB-B747-attack1-gradual-drift.csv": {
+      "rows": 38762,
+      "rmse_m_per_timestep": 11.45418080954722,
+      "r2": 0.4885357956947007,
+      "horizontal_rmse_m_per_timestep": 14.026609296230616,
+      "horizontal_r2": 0.732803693542051,
+      "per_target_rmse": {
+        "delta_north_m": 10.67336120259399,
+        "delta_east_m": 16.720373720020962,
+        "delta_alt_m": 0.3213057036425443
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9168561713686351,
+        "delta_east_m": 0.5487512157154668,
+        "delta_alt_m": 0.0
+      }
+    },
+    "UAE415-SYD-DXB-B747-attack2-step-jump.csv": {
+      "rows": 38752,
+      "rmse_m_per_timestep": 11.453151885425386,
+      "r2": -85.82168848684853,
+      "horizontal_rmse_m_per_timestep": 14.025342309420875,
+      "horizontal_r2": 0.7329113974313919,
+      "per_target_rmse": {
+        "delta_north_m": 10.676807724521847,
+        "delta_east_m": 16.71604709871485,
+        "delta_alt_m": 0.3218859099226921
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9168797794787042,
+        "delta_east_m": 0.5489430153840796,
+        "delta_alt_m": -258.9308882554084
+      }
+    },
+    "UAE415-SYD-DXB-B747-attack3-multi-axis.csv": {
+      "rows": 29977,
+      "rmse_m_per_timestep": 11.528374957084342,
+      "r2": -17.125286769330923,
+      "horizontal_rmse_m_per_timestep": 14.119289105001686,
+      "horizontal_r2": 0.7611071212526902,
+      "per_target_rmse": {
+        "delta_north_m": 10.609443356240913,
+        "delta_east_m": 16.91592035131267,
+        "delta_alt_m": 0.04046964479270795
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9275077037334442,
+        "delta_east_m": 0.5947065387719362,
+        "delta_alt_m": -52.89807455049815
+      }
+    }
+  },
+  "by_spoofing_active_cleaned_valid": {
+    "False": {
+      "rows": 475451,
+      "rmse_m_per_timestep": 7.039645653053275,
+      "r2": 0.9932284057441518,
+      "horizontal_rmse_m_per_timestep": 8.621709968475841,
+      "horizontal_r2": 0.9933538450641999,
+      "per_target_rmse": {
+        "delta_north_m": 7.767941831423521,
+        "delta_east_m": 9.39823628478514,
+        "delta_alt_m": 0.04546647802730418
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9892691243831374,
+        "delta_east_m": 0.9974385657452622,
+        "delta_alt_m": 0.9929775271040556
+      }
+    },
+    "True": {
+      "rows": 109171,
+      "rmse_m_per_timestep": 6.916537496197692,
+      "r2": -128.05522668922814,
+      "horizontal_rmse_m_per_timestep": 8.460932589044356,
+      "horizontal_r2": 0.9851061316343304,
+      "per_target_rmse": {
+        "delta_north_m": 7.836141225568536,
+        "delta_east_m": 9.042657311081234,
+        "delta_alt_m": 0.5837056246261825
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9726154980533157,
+        "delta_east_m": 0.9975967652153451,
+        "delta_alt_m": -386.1358923309531
+      }
+    }
+  }
+}

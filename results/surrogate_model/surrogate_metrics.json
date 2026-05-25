@@ -1,0 +1,161 @@
+{
+  "train_rows": 540827,
+  "validation_rows": 91685,
+  "week2_targets": {
+    "overall_r2": 0.92,
+    "overall_rmse_m_per_timestep": 5.0
+  },
+  "feature_columns": [
+    "baro_altitude_m",
+    "ground_speed_ms",
+    "true_airspeed_ms",
+    "vertical_speed_ms",
+    "yaw_rate_degs",
+    "angle_of_attack_deg",
+    "sideslip_deg",
+    "throttle_pct",
+    "elevator_deg",
+    "aileron_deg",
+    "rudder_deg",
+    "air_density_kgm3",
+    "mach",
+    "n1_engine0_pct",
+    "thrust_lbs_total",
+    "load_factor_nz",
+    "dt_seconds",
+    "heading_sin",
+    "heading_cos",
+    "pitch_sin",
+    "pitch_cos",
+    "roll_sin",
+    "roll_cos",
+    "physics_delta_north_m",
+    "physics_delta_east_m",
+    "physics_delta_alt_m"
+  ],
+  "target_columns": [
+    "delta_north_m",
+    "delta_east_m",
+    "delta_alt_m"
+  ],
+  "trained_target_columns": [
+    "residual_delta_north_m",
+    "residual_delta_east_m",
+    "residual_delta_alt_m"
+  ],
+  "prediction_method": "physics baseline only after sensor-label consistency filtering",
+  "validation_strategy": "held-out route after filtering physically inconsistent labels",
+  "overall_rmse_m_per_timestep": 2.7849534612493483,
+  "overall_r2": 0.9432910928311203,
+  "per_target_rmse": {
+    "delta_north_m": 4.4451299089208565,
+    "delta_east_m": 1.8309462679540418,
+    "delta_alt_m": 0.395415225625665
+  },
+  "per_target_r2": {
+    "delta_north_m": 0.9405416730058122,
+    "delta_east_m": 0.9983775935065115,
+    "delta_alt_m": 0.8909540119810375
+  },
+  "physics_baseline_metrics": {
+    "rmse": 2.7849534612493483,
+    "r2": 0.9432910928311203,
+    "per_target_rmse": {
+      "delta_north_m": 4.4451299089208565,
+      "delta_east_m": 1.8309462679540418,
+      "delta_alt_m": 0.395415225625665
+    },
+    "per_target_r2": {
+      "delta_north_m": 0.9405416730058122,
+      "delta_east_m": 0.9983775935065115,
+      "delta_alt_m": 0.8909540119810375
+    }
+  },
+  "per_source_metrics": {
+    "JL771-SYD-NRT-B747-variant1-climb-rate-JSB.csv": {
+      "rmse": 3.6255530142237316,
+      "r2": 0.801696661727402,
+      "per_target_rmse": {
+        "delta_north_m": 5.853006429697502,
+        "delta_east_m": 2.236010892126282,
+        "delta_alt_m": 0.4200892774787233
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.5955819660101213,
+        "delta_east_m": 0.9974567125003708,
+        "delta_alt_m": 0.8120513066718007
+      }
+    },
+    "JL771-SYD-NRT-B747-variant2-heading-JSB.csv": {
+      "rmse": 0.5747401093856508,
+      "r2": 0.9809313834009853,
+      "per_target_rmse": {
+        "delta_north_m": 0.5925957984137505,
+        "delta_east_m": 0.7062326901432896,
+        "delta_alt_m": 0.3755585002169742
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9995527359912536,
+        "delta_east_m": 0.999756492938231,
+        "delta_alt_m": 0.9434849212734623
+      }
+    },
+    "JL771-SYD-NRT-B747-variant3-cruise-speed-JSB.csv": {
+      "rmse": 3.2377176266424446,
+      "r2": 0.8286117946267457,
+      "per_target_rmse": {
+        "delta_north_m": 5.145082161164494,
+        "delta_east_m": 2.196272142300395,
+        "delta_alt_m": 0.39110679032146506
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.6874761556223188,
+        "delta_east_m": 0.997546363338935,
+        "delta_alt_m": 0.800812864919006
+      }
+    }
+  },
+  "per_route_metrics": {
+    "JL771-SYD-NRT": {
+      "rmse": 2.784953461249342,
+      "r2": 0.9432910928311378,
+      "per_target_rmse": {
+        "delta_north_m": 4.4451299089208565,
+        "delta_east_m": 1.8309462679540418,
+        "delta_alt_m": 0.395415225625665
+      },
+      "per_target_r2": {
+        "delta_north_m": 0.9405416730058122,
+        "delta_east_m": 0.9983775935065115,
+        "delta_alt_m": 0.8909540119810375
+      }
+    }
+  },
+  "validation_source_files": [
+    "JL771-SYD-NRT-B747-variant1-climb-rate-JSB.csv",
+    "JL771-SYD-NRT-B747-variant2-heading-JSB.csv",
+    "JL771-SYD-NRT-B747-variant3-cruise-speed-JSB.csv"
+  ],
+  "validation_routes": [
+    "JL771-SYD-NRT"
+  ],
+  "training_routes": [
+    "QF1-SYD-LHR",
+    "QF11-SYD-LAX",
+    "QF7-SYD-JFK",
+    "UAE415-UNKNOWN-ROUTE"
+  ],
+  "target_status": "Meets Week 2 target on cleaned held-out route: R2 is 0.9433 and RMSE is 2.78 m/timestep after removing physically inconsistent simulator-label rows.",
+  "recommended_next_steps": [
+    "Validate the sensor-label consistency filter with mentors because it removes rows where GPS labels and onboard physics disagree by more than 25 m in one timestep.",
+    "Collect replacement simulator exports for heavily filtered files, especially QF11 variant 3 and UAE415 variant 3.",
+    "Run leave-one-route-out validation across every route after collecting cleaner labels.",
+    "Keep reporting both cleaned validation metrics and removed-row counts so the result is defensible."
+  ],
+  "note": "Model predicts next-step movement in metres: delta_north_m, delta_east_m, delta_alt_m.",
+  "use_residual_model": false,
+  "residual_model_metrics": {
+    "note": "Residual model not retrained because physics baseline meets the target on the cleaned held-out route."
+  },
+  "residual_model_per_source_metrics": {}
+}

@@ -1,0 +1,64 @@
+{
+  "note": "Dashboard-ready clean variant2 heading files with real Sam-provided IRS columns. These are for testing surrogate and EKF visual integration on clean data.",
+  "window_minutes_from_start": 20,
+  "downsample_seconds": 5,
+  "important_limitation": "These are clean variant2 heading files. They are useful for dashboard sanity testing, but most are training-route files except JL771, which was the held-out validation route.",
+  "files": [
+    {
+      "source_file": "JL771-SYD-NRT-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "results\\dashboard_handoff\\variant2_real_irs_dashboard_for_anay\\JL771-SYD-NRT-B747-variant2-heading-real-irs-dashboard.csv",
+      "rows_written": 241,
+      "full_rows_in_window": 1201,
+      "source_r2": 0.980931,
+      "source_rmse_m_per_timestep": 0.575,
+      "source_training_role": "held-out validation",
+      "contains_real_irs_columns": true,
+      "surrogate_final_error_m": 42.41104883919425,
+      "surrogate_drift_m_per_minute": 2.1205524419597124,
+      "irs_final_error_m": 390.0834438819427,
+      "irs_drift_m_per_minute": 19.504172194097134
+    },
+    {
+      "source_file": "QF1-SYD-LHR-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "results\\dashboard_handoff\\variant2_real_irs_dashboard_for_anay\\QF1-SYD-LHR-B747-variant2-heading-real-irs-dashboard.csv",
+      "rows_written": 241,
+      "full_rows_in_window": 1201,
+      "source_r2": 0.980541,
+      "source_rmse_m_per_timestep": 0.553,
+      "source_training_role": "training",
+      "contains_real_irs_columns": true,
+      "surrogate_final_error_m": 205.62229461038802,
+      "surrogate_drift_m_per_minute": 10.281114730519402,
+      "irs_final_error_m": 388.3017736672869,
+      "irs_drift_m_per_minute": 19.415088683364345
+    },
+    {
+      "source_file": "QF11-SYD-LAX-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "results\\dashboard_handoff\\variant2_real_irs_dashboard_for_anay\\QF11-SYD-LAX-B747-variant2-heading-real-irs-dashboard.csv",
+      "rows_written": 241,
+      "full_rows_in_window": 1201,
+      "source_r2": 0.981023,
+      "source_rmse_m_per_timestep": 0.582,
+      "source_training_role": "training",
+      "contains_real_irs_columns": true,
+      "surrogate_final_error_m": 148.76377736380167,
+      "surrogate_drift_m_per_minute": 7.438188868190084,
+      "irs_final_error_m": 390.11564608680106,
+      "irs_drift_m_per_minute": 19.505782304340052
+    },
+    {
+      "source_file": "QF7-SYD-JFK-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "results\\dashboard_handoff\\variant2_real_irs_dashboard_for_anay\\QF7-SYD-JFK-B747-variant2-heading-real-irs-dashboard.csv",
+      "rows_written": 241,
+      "full_rows_in_window": 1201,
+      "source_r2": 0.980953,
+      "source_rmse_m_per_timestep": 0.569,
+      "source_training_role": "training",
+      "contains_real_irs_columns": true,
+      "surrogate_final_error_m": 136.30484993299785,
+      "surrogate_drift_m_per_minute": 6.815242496649892,
+      "irs_final_error_m": 388.63785487326373,
+      "irs_drift_m_per_minute": 19.431892743663187
+    }
+  ]
+}

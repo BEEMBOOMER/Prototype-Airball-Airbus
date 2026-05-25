@@ -1,0 +1,62 @@
+{
+  "note": "Full-row dashboard-ready files from Sam's variant2 heading IRS CSVs. No windowing and no downsampling were applied.",
+  "rows": "All original rows from each Sam CSV are retained.",
+  "files": [
+    {
+      "source_file": "JL771-SYD-NRT-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "C:\\Users\\kafle\\OneDrive\\Desktop\\variant2_real_irs_full_rows_for_anay\\JL771-SYD-NRT-B747-variant2-heading-real-irs-full-dashboard.csv",
+      "rows_written": 32401,
+      "duration_hours": 9.0,
+      "source_r2": 0.980931,
+      "source_rmse_m_per_timestep": 0.575,
+      "source_training_role": "held-out validation",
+      "contains_real_irs_columns": true,
+      "downsampled": false,
+      "windowed": false,
+      "surrogate_final_error_m": 753.5500342999507,
+      "irs_final_error_m": 10335.87385071413
+    },
+    {
+      "source_file": "QF1-SYD-LHR-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "C:\\Users\\kafle\\OneDrive\\Desktop\\variant2_real_irs_full_rows_for_anay\\QF1-SYD-LHR-B747-variant2-heading-real-irs-full-dashboard.csv",
+      "rows_written": 73801,
+      "duration_hours": 20.5,
+      "source_r2": 0.980541,
+      "source_rmse_m_per_timestep": 0.553,
+      "source_training_role": "training",
+      "contains_real_irs_columns": true,
+      "downsampled": false,
+      "windowed": false,
+      "surrogate_final_error_m": 9846.456346816378,
+      "irs_final_error_m": 23527.066023295538
+    },
+    {
+      "source_file": "QF11-SYD-LAX-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "C:\\Users\\kafle\\OneDrive\\Desktop\\variant2_real_irs_full_rows_for_anay\\QF11-SYD-LAX-B747-variant2-heading-real-irs-full-dashboard.csv",
+      "rows_written": 46801,
+      "duration_hours": 13.0,
+      "source_r2": 0.981023,
+      "source_rmse_m_per_timestep": 0.582,
+      "source_training_role": "training",
+      "contains_real_irs_columns": true,
+      "downsampled": false,
+      "windowed": false,
+      "surrogate_final_error_m": 7104.859900915078,
+      "irs_final_error_m": 14925.71551141007
+    },
+    {
+      "source_file": "QF7-SYD-JFK-B747-variant2-heading-JSB-IRS.csv",
+      "output_file": "C:\\Users\\kafle\\OneDrive\\Desktop\\variant2_real_irs_full_rows_for_anay\\QF7-SYD-JFK-B747-variant2-heading-real-irs-full-dashboard.csv",
+      "rows_written": 68401,
+      "duration_hours": 19.0,
+      "source_r2": 0.980953,
+      "source_rmse_m_per_timestep": 0.569,
+      "source_training_role": "training",
+      "contains_real_irs_columns": true,
+      "downsampled": false,
+      "windowed": false,
+      "surrogate_final_error_m": 11829.39302298422,
+      "irs_final_error_m": 21811.71872607824
+    }
+  ]
+}
